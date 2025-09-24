@@ -1,0 +1,189 @@
+{% comment %} 
+
+
+
+
+{% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    .mydiv {
+        background: #fff;
+        padding: 30px 20px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .mydiv i {
+        font-size: 30px;
+        margin-bottom: 12px;
+        color: #3b82f6; /* accent color */
+    }
+
+    .mydiv h4 {
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+
+    .mydiv p {
+        margin: 0;
+        font-size: 15px;
+        color: #555;
+    }
+
+    .mydiv:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        transform: translateY(-10px);
+    }
+
+    /* 🔥 Modern Marquee */
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+        background: linear-gradient(90deg, #ff0000, #ff4d4d);
+        color: white;
+        padding: 10px 0;
+        border-radius: 6px;
+        margin-top: 1%;
+        font-size: 22px;
+        font-weight: bold;
+        position: relative;
+    }
+
+    .marquee-text {
+        display: inline-block;
+        white-space: nowrap;
+        padding-left: 100%;
+        animation: marquee 12s linear infinite;
+    }
+
+    @keyframes marquee {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
+
+<!-- Modern marquee -->
+<div class="marquee-container">
+    <span class="marquee-text">📞 Contact Us</span>
+</div>
+
+<hr>
+
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-phone-square"></i>
+            <h4>Contact</h4>
+            <p>+91 7028880213</p>
+        </div>
+
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-envelope"></i>
+            <h4>Email ID</h4>
+            <p>pankajbidgar07@gmail.com</p>
+        </div>
+
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-address-card"></i>
+            <h4>Address</h4>
+            <p>Wipro Circle Hinjwadi Pune</p>
+        </div>
+
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-clock"></i>
+            <h4>Office Time</h4>
+            <p>10:00 AM To 6:00 PM</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+ {% endcomment %}
+
+
+ {% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="{% static 'css/contact.css'%}">
+
+
+<!-- Modern marquee -->
+<div class="marquee-container">
+    <span class="marquee-text">📞 Contact Us</span>
+</div>
+
+<hr>
+
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-phone-square"></i>
+            <h4>Contact</h4>
+            <p>+91 7028880213</p>
+        </div>
+
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-envelope"></i>
+            <h4>Email ID</h4>
+            <p>pankajbidgar07@gmail.com</p>
+        </div>
+
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-address-card"></i>
+            <h4>Address</h4>
+            <p>Wipro Circle Hinjwadi Pune</p>
+        </div>
+
+        <div class="col-sm-3 mydiv"> 
+            <i class="fa-solid fa-clock"></i>
+            <h4>Office Time</h4>
+            <p>10:00 AM To 6:00 PM</p>
+        </div>
+    </div>
+
+    <!-- 🌍 Google Map -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="mydiv">
+                <h4><i class="fa-solid fa-map-location-dot"></i> Find Us on Map</h4>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.603916857788!2d73.736614874687!3d18.552882382546134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bfc445666d27%3A0x6f2b17d3fdfdee2b!2sWipro%20Ltd%20Circle!5e0!3m2!1sen!2sin!4v1689081150520!5m2!1sen!2sin" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" 
+                        width="90%" height="300" style="border:0;" allowfullscreen="" 
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 🔗 Social Links -->
+    <div class="row mt-5 text-center">
+        <div class="col-12">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

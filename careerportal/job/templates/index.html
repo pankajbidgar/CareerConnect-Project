@@ -1,0 +1,1151 @@
+{% comment %} 
+
+
+{% load static %}
+
+{% block body %}
+{% include 'navigation.html' %}
+
+<style>
+    .container {
+        max-width: 90%;
+    }
+
+    .content {
+        text-align: center;
+        position: absolute;
+        bottom: 0;
+        color: white;
+        background: rgba(0, 0, 0, 0.5);
+        height: 30px;
+        width: 90%;
+    }
+</style>
+
+<div class="container-fluid" style="margin-top:1%">
+    <img src="{% static 'images/dream.webp' %}" style="height:450px;width:100%">
+</div>
+
+<div class="container" style="background-color:black;height:600px;width:100%; margin-top:2%">
+    <h1 class="text-center text-white">---------| OUR PLACED STUDENTS |---------</h1>
+
+    <div class="row mt-3">
+        <div class="col-md-3 position-relative">
+            <img src="{% static 'images/job2.jpeg' %}" style="width:100%;margin-top:5%;height:200px;border-radius:50%">
+            <div class="content">
+                <p>Facebook</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 position-relative">
+            <img src="{% static 'images/job2.jpeg' %}" style="width:100%;margin-top:5%;height:200px;border-radius:50%">
+            <div class="content">
+                <p>Twitter</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 position-relative">
+            <img src="{% static 'images/jo.png' %}" style="width:100%;margin-top:5%;height:200px;border-radius:50%">
+            <div class="content">
+                <p>Google</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-3 position-relative">
+            <img src="{% static 'images/job2.jpeg' %}" style="width:100%;margin-top:5%;height:200px;border-radius:50%">
+            <div class="content">
+                <p>accure</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 position-relative">
+            <img src="{% static 'images/job2.jpeg' %}" style="width:100%;margin-top:5%;height:200px;border-radius:50%">
+            <div class="content">
+                <p>tcs</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 position-relative">
+            <img src="{% static 'images/jo.png' %}" style="width:100%;margin-top:5%;height:200px;border-radius:50%">
+            <div class="content">
+                <p>amazon</p>
+            </div>
+           
+        </div>
+    </div>
+</div>
+{% include 'footer.html'%}
+{% endblock %} {% endcomment %}
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+{% include 'navigation.html' %}
+
+<style>
+    :root {
+        --primary: #3498db;
+        --secondary: #2ecc71;
+        --dark: #2c3e50;
+        --light: #f8f9fa;
+        --accent: #f39c12;
+    }
+    
+    .hero-section {
+        position: relative;
+        height: 450px;
+        overflow: hidden;
+    }
+    
+    .hero-section img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+    }
+    
+    .hero-content {
+        max-width: 800px;
+        padding: 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+    }
+    
+    .placed-students {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 0;
+        color: white;
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+    
+    .section-title h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+    
+    .section-title:after {
+        content: '';
+        display: block;
+        width: 100px;
+        height: 4px;
+        background: var(--accent);
+        margin: 15px auto;
+        border-radius: 2px;
+    }
+    
+    .student-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+        color: var(--dark);
+    }
+    
+    .student-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    
+    .student-img {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .student-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.5s ease;
+    }
+    
+    .student-card:hover .student-img img {
+        transform: scale(1.1);
+    }
+    
+    .company-badge {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(52, 152, 219, 0.9);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .student-card:hover .company-badge {
+        background: var(--accent);
+    }
+    
+    .student-info {
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .student-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: var(--dark);
+    }
+    
+    .student-info p {
+        color: #7f8c8d;
+        margin-bottom: 15px;
+    }
+    
+    .placement-details {
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+    
+    .detail-item {
+        text-align: center;
+    }
+    
+    .detail-item i {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: 5px;
+    }
+    
+    .detail-item span {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+    }
+    
+    .stats-section {
+        background: white;
+        padding: 60px 0;
+    }
+    
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        font-size: 1.1rem;
+        color: var(--dark);
+    }
+    
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2rem;
+        }
+        
+        .section-title h1 {
+            font-size: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="hero-section">
+    
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1>Launch Your Career With Us</h1>
+            <p>We've helped thousands of students achieve their dream careers at top companies worldwide</p>
+        </div>
+    </div>
+</div>
+
+<div class="placed-students">
+    <div class="container">
+        <div class="section-title">
+            <h1>Our Placed Students</h1>
+            <p>Discover where our talented graduates are building their careers</p>
+        </div>
+
+        <div class="row">
+            <!-- Student 1 -->
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="student-img">
+                        <img src="{% static 'images/job2.jpeg' %}" alt="Student">
+                        <div class="company-badge">Facebook</div>
+                    </div>
+                    <div class="student-info">
+                        <h3>Michael Johnson</h3>
+                        <p>Software Engineer</p>
+                        <div class="placement-details">
+                            <div class="detail-item">
+                                <i class="fa fa-calendar"></i>
+                                <span>2022</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span>California</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-dollar"></i>
+                                <span>$125k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student 2 -->
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="student-img">
+                        <img src="{% static 'images/job2.jpeg' %}" alt="Student">
+                        <div class="company-badge">Twitter</div>
+                    </div>
+                    <div class="student-info">
+                        <h3>Sarah Williams</h3>
+                        <p>UX Designer</p>
+                        <div class="placement-details">
+                            <div class="detail-item">
+                                <i class="fa fa-calendar"></i>
+                                <span>2021</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span>New York</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-dollar"></i>
+                                <span>$110k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student 3 -->
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="student-img">
+                        <img src="{% static 'images/jo.png' %}" alt="Student">
+                        <div class="company-badge">Google</div>
+                    </div>
+                    <div class="student-info">
+                        <h3>David Chen</h3>
+                        <p>Data Scientist</p>
+                        <div class="placement-details">
+                            <div class="detail-item">
+                                <i class="fa fa-calendar"></i>
+                                <span>2022</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span>Texas</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-dollar"></i>
+                                <span>$135k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- Student 4 -->
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="student-img">
+                        <img src="{% static 'images/job2.jpeg' %}" alt="Student">
+                        <div class="company-badge">Accenture</div>
+                    </div>
+                    <div class="student-info">
+                        <h3>Jennifer Lopez</h3>
+                        <p>Business Analyst</p>
+                        <div class="placement-details">
+                            <div class="detail-item">
+                                <i class="fa fa-calendar"></i>
+                                <span>2021</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span>Chicago</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-dollar"></i>
+                                <span>$95k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student 5 -->
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="student-img">
+                        <img src="{% static 'images/job2.jpeg' %}" alt="Student">
+                        <div class="company-badge">TCS</div>
+                    </div>
+                    <div class="student-info">
+                        <h3>Robert Kumar</h3>
+                        <p>Project Manager</p>
+                        <div class="placement-details">
+                            <div class="detail-item">
+                                <i class="fa fa-calendar"></i>
+                                <span>2020</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span>Bangalore</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-dollar"></i>
+                                <span>$85k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student 6 -->
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="student-img">
+                        <img src="{% static 'images/jo.png' %}" alt="Student">
+                        <div class="company-badge">Amazon</div>
+                    </div>
+                    <div class="student-info">
+                        <h3>Emily Rodriguez</h3>
+                        <p>Cloud Architect</p>
+                        <div class="placement-details">
+                            <div class="detail-item">
+                                <i class="fa fa-calendar"></i>
+                                <span>2022</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span>Seattle</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa fa-dollar"></i>
+                                <span>$145k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">1500+</div>
+                    <div class="stat-label">Students Placed</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Placement Rate</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Partner Companies</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">$105K</div>
+                    <div class="stat-label">Average Salary</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html'%}
+{% endblock %} {% endcomment %}
+
+
+
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+{% include 'navigation.html' %}
+
+<style>
+    :root {
+        --primary: #4e73df;
+        --secondary: #1cc88a;
+        --dark: #2c3e50;
+        --light: #f8f9fa;
+        --accent: #f39c12;
+        --gradient: linear-gradient(135deg, #4e73df, #1cc88a);
+    }
+
+    /* Hero Section */
+    .hero-section {
+        position: relative;
+        height: 520px;
+        background: var(--gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        font-family: monotype;
+    }
+
+    .hero-section::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.4);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        font-family: monotype;
+    }
+
+
+
+    .hero-content p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    /* Section Title */
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-title h1 {
+        font-size: 2.3rem;
+        font-weight: 700;
+    }
+
+    .section-title p {
+        color: #7f8c8d;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--accent);
+        margin: 15px auto;
+        border-radius: 3px;
+    }
+
+    /* Student Cards */
+    .student-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        transition: transform 0.3s, box-shadow 0.3s;
+        margin-bottom: 30px;
+    }
+
+    .student-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .student-img {
+        position: relative;
+        height: 220px;
+    }
+
+    .student-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .company-badge {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(78, 115, 223, 0.9);
+        color: #fff;
+        padding: 8px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .student-info {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .student-info h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--dark);
+    }
+
+    .student-info p {
+        color: #6c757d;
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+    }
+
+    .placement-details {
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid #eee;
+        padding-top: 12px;
+    }
+
+    .detail-item {
+        text-align: center;
+    }
+
+    .detail-item i {
+        font-size: 1.2rem;
+        color: var(--primary);
+        margin-bottom: 5px;
+    }
+
+    .detail-item span {
+        display: block;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    /* Stats */
+    .stats-section {
+        background: var(--gradient);
+        color: white;
+        padding: 60px 0;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 2.8rem;
+        font-weight: 700;
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 { font-size: 2rem; }
+        .stat-number { font-size: 2rem; }
+    }
+</style>
+
+<!-- Hero -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>🚀 Top Strategies To Land Your Dream Job </h1>
+        <p>We’ve helped thousands of students land jobs in top companies worldwide</p>
+    </div>
+</div>
+
+
+<!-- Placed Students -->
+<div class="container py-5">
+    <div class="section-title">
+        <h1>Our Placed Students</h1>
+        <p>See where our alumni are building successful careers</p>
+    </div>
+
+    <div class="row">
+        <!-- Student 1 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/ass.jpg' %}" alt="Student">
+                    <div class="company-badge">Accure Softech</div>
+                </div>
+                <div class="student-info">
+                    <h3>Ashish Khairnar</h3>
+                    <p>Software Engineer</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fa fa-calendar"></i><span>2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa fa-map-marker"></i><span>Hinjawadi, Pune</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa fa-dollar"></i><span>4 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 2 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/accure.jpg' %}" alt="Student">
+                    <div class="company-badge">Accure Softtech</div>
+                </div>
+                <div class="student-info">
+                    <h3>Pankaj Bidgar</h3>
+                    <p>Software Engineer</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fa fa-calendar"></i><span>2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa fa-map-marker"></i><span>Hinjawadi, Pune</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa fa-dollar"></i><span>4 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Student 3  -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/job2.jpeg' %}" alt="Student">
+                    <div class="company-badge">TCS</div>
+                </div>
+                <div class="student-info">
+                    <h3>Pranav Patil</h3>
+                    <p>Data Analyst</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fa fa-calendar"></i><span>2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa fa-map-marker"></i><span>Bangalore</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa fa-dollar"></i><span>5.5 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Stats -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">1500+</div>
+                    <div class="stat-label">Students Placed</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Placement Rate</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Partner Companies</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">10LPA </div>
+                    <div class="stat-label">Avg. Salary</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+{% endblock %} {% endcomment %}
+
+
+
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+{% include 'navigation.html' %}
+
+<link rel="stylesheet" href="{% static 'css/index.css'%}">
+
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>🚀 Launch Your Career With Confidence</h1>
+        <p>We've helped thousands of students land their dream jobs at top companies worldwide</p>
+        <a href="#students" class="cta-button">Explore Success Stories</a>
+    </div>
+</div>
+
+<!-- Placed Students -->
+<div class="container py-5" id="students">
+    <div class="section-title">
+        <h1>OUR SUCCESS STORIES</h1>
+        <p>Discover where our talented alumni are building their careers</p>
+        <div class="title-divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="divider-line"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Student 1 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/ass.jpg' %}" alt="Ashish Khairnar">
+                    <div class="company-badge">Accure Softech</div>
+                </div>
+                <div class="student-info">
+                    <h3>Ashish Khairnar</h3>
+                    <p>Software Engineer</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Pune</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span>4 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 2 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/accure.jpg' %}" alt="Pankaj Bidgar">
+                    <div class="company-badge">Accure Softtech</div>
+                </div>
+                <div class="student-info">
+                    <h3>Pankaj Bidgar</h3>
+                    <p>Software Engineer</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Pune</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span>4 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 3 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/job2.jpeg' %}" alt="Pranav Patil">
+                    <div class="company-badge">TCS</div>
+                </div>
+                <div class="student-info">
+                    <h3>Pranav Patil</h3>
+                    <p>Data Analyst</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bangalore</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span>5.5 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">1500+</span>
+                    <span class="stat-label">Students Placed</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Placement Rate</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Partner Companies</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">10LPA</span>
+                    <span class="stat-label">Avg. Salary</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+{% endblock %} {% endcomment %}
+
+
+
+
+{% load static %}
+{% block body %}
+{% include 'navigation.html' %}
+
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>🚀 Launch Your Career With Confidence</h1>
+        <p>We've helped thousands of students land their dream jobs at top companies worldwide</p>
+        <a href="#students" class="cta-button">Explore Success Stories</a>
+    </div>
+</div>
+
+<!-- Placed Students -->
+<div class="container py-5" id="students">
+    <div class="section-title">
+        <h1>OUR SUCCESS STORIES</h1>
+        <p>Discover where our talented alumni are building their careers</p>
+        <div class="title-divider">
+            <div class="divider-line"></div>
+            <div class="divider-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="divider-line"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Student 1 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/ass.jpg' %}" alt="Ashish Khairnar">
+                    <div class="company-badge">Accure Softech</div>
+                </div>
+                <div class="student-info">
+                    <h3>Ashish Khairnar</h3>
+                    <p>Software Engineer</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Pune</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-indian-rupee-sign"></i>
+                            <span>12 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 2 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/accure.jpg' %}" alt="Pankaj Bidgar">
+                    <div class="company-badge">Accure Softtech</div>
+                </div>
+                <div class="student-info">
+                    <h3>Pankaj Bidgar</h3>
+                    <p>Software Engineer</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Pune</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-indian-rupee-sign"></i>
+                            <span>8 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student 3 -->
+        <div class="col-md-4">
+            <div class="student-card">
+                <div class="student-img">
+                    <img src="{% static 'images/job2.jpeg' %}" alt="Pranav Patil">
+                    <div class="company-badge">TCS</div>
+                </div>
+                <div class="student-info">
+                    <h3>Pranav Patil</h3>
+                    <p>Data Analyst</p>
+                    <div class="placement-details">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bangalore</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-indian-rupee-sign"></i>
+                            <span>10 LPA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">1500+</span>
+                    <span class="stat-label">Students Placed</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Placement Rate</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Partner Companies</span>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <span class="stat-number">10LPA</span>
+                    <span class="stat-label">Avg. Salary</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+{% endblock %}

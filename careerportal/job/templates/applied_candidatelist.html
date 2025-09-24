@@ -1,0 +1,344 @@
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+
+{% include 'recruiter_navigation.html' %}
+<style>
+tr{text-align-center}
+</style>
+
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    Applied Candidate List
+</marquee>
+
+<hr>
+<div class="container">
+    <table class="table table-hover" id="example">
+        <thead class="thead-dark">
+            <tr>
+                <th>Sr No.</th>
+                <th>Full Name</th>
+                <th>EmailID</th>
+                <th>Contact No.</th>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied Date</th>
+                <th>Resume</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+            
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.student.user.first_name }} {{ i.student.user.last_name }}</td>
+                <td>{{ i.student.user.username }}</td>
+                <td>{{ i.student.mobile}}</td>
+                <td>{{ i.job.title }}</td>
+                <td>{{ i.job.recruiter.company}}</td>
+                <td>{{ i.applydate}}</td>
+                <td><a href ="{{ i.resume.url }}">Download Resume </a></td>
+                
+
+            </tr>
+        
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+ {% endcomment %}
+
+
+
+
+
+
+
+
+
+{% comment %} 
+
+ {% load static %}
+
+{% block body %}
+
+{% include 'recruiter_navigation.html' %}
+
+<style>
+    /* Table styles */
+    tr { text-align: center; }
+    .table thead {
+        background: linear-gradient(90deg, #343a40, #495057);
+        color: white;
+    }
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: background 0.3s ease;
+    }
+
+    /* Modern header banner */
+    .page-header {
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        color: white;
+        padding: 15px;
+        font-size: 26px;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 8px;
+        margin-top: 15px;
+        animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Resume button */
+    .resume-btn {
+        background: #28a745;
+        color: white;
+        border-radius: 6px;
+        padding: 6px 12px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+    .resume-btn:hover {
+        background: #218838;
+        text-decoration: none;
+        transform: scale(1.05);
+    }
+
+    /* Date badge */
+    .date-badge {
+        background: #e9ecef;
+        border-radius: 12px;
+        padding: 5px 12px;
+        font-size: 13px;
+        color: #333;
+    }
+
+    /* Responsive fix */
+    @media (max-width: 768px) {
+        .table thead { display: none; }
+        .table, .table tbody, .table tr, .table td {
+            display: block;
+            width: 100%;
+        }
+        .table tr { margin-bottom: 15px; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px; }
+        .table td {
+            text-align: left;
+            padding: 8px 12px;
+            position: relative;
+        }
+        .table td::before {
+            content: attr(data-label);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+    }
+</style>
+
+<!-- Modern Header -->
+<div class="page-header">
+    Applied Candidate List
+</div>
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="card-body">
+            <table class="table table-hover table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Full Name</th>
+                        <th>Email ID</th>
+                        <th>Contact No.</th>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Applied Date</th>
+                        <th>Resume</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td data-label="Sr No.">{{ forloop.counter }}</td>
+                        <td data-label="Full Name">{{ i.student.user.first_name }} {{ i.student.user.last_name }}</td>
+                        <td data-label="Email ID">{{ i.student.user.username }}</td>
+                        <td data-label="Contact No.">{{ i.student.mobile }}</td>
+                        <td data-label="Job Title"><strong>{{ i.job.title }}</strong></td>
+                        <td data-label="Company">{{ i.job.recruiter.company }}</td>
+                        <td data-label="Applied Date"><span class="date-badge">{{ i.applydate }}</span></td>
+                        <td data-label="Resume">
+                            <a href="{{ i.resume.url }}" class="resume-btn">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">No applications found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+{% load static %}
+{% block body %}
+{% include 'recruiter_navigation.html' %}
+
+<link rel="stylesheet" href="{% static 'css/applied_candidateslist.css'%}">
+
+<div class="dashboard-container">
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="bi bi-people-fill"></i> Applied Candidates
+            <span class="candidate-count">{{ data|length }}</span>
+        </h1>
+        {% comment %} <div class="header-actions">
+            <button class="export-btn">
+                <i class="bi bi-download"></i> Export CSV
+            </button>
+        </div> {% endcomment %}
+    </div>
+    
+    <div class="filter-container">
+        <div class="filter-box">
+            <i class="bi bi-funnel"></i>
+            <select>
+                <option>All Jobs</option>
+                {% for job in jobs %}
+                <option>{{ job.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="filter-box">
+            <i class="bi bi-calendar"></i>
+            <select>
+                <option>Any Date</option>
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+            </select>
+        </div>
+        
+        <div class="filter-box">
+            <i class="bi bi-search"></i>
+            <input type="text" placeholder="Search candidates...">
+        </div>
+    </div>
+    
+    <div class="table-container">
+        <div class="table-header">
+            <div class="table-title">Candidate Applications</div>
+            <div class="table-summary">Showing {{ data|length }} applications</div>
+        </div>
+        
+        <table class="candidate-table">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Candidate</th>
+                    <th>Contact Information</th>
+                    <th>Job Details</th>
+                    <th>Applied On</th>
+                    <th>Resume</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        
+                        <div class="candidate-name">
+                            <div class="candidate-avatar">
+                                {{ i.student.user.first_name|first }}{{ i.student.user.last_name|first }}
+                            </div>
+                            <div>
+                                {{ i.student.user.first_name }} {{ i.student.user.last_name }}
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="candidate-contact">
+                            <span class="candidate-email">{{ i.student.user.username }}</span>
+                            <span class="candidate-phone">
+                                <i class="bi bi-telephone"></i>
+                                {{ i.student.mobile }}
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="job-info">
+                            <span class="job-title">{{ i.job.title }}</span>
+                            <span class="company-name">{{ i.job.recruiter.company }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="applied-date">
+                            <i class="bi bi-calendar"></i>
+                            {{ i.applydate }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ i.resume.url }}" class="resume-download">
+                            <i class="bi bi-download"></i>
+                            Resume
+                        </a>
+                    </td>
+                    <td>
+                        <span class="status-badge status-new">New</span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h3>No applications yet</h3>
+                            <p>When candidates apply to your jobs, they'll appear here.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bootstrap icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+{% endblock %}

@@ -1,0 +1,11 @@
+
+    .btn-gradient {
+        background: linear-gradient(45deg, #0072ff, #00c6ff);
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+    .btn-gradient:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }

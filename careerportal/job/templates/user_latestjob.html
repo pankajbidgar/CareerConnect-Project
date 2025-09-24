@@ -1,0 +1,220 @@
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+<style>
+tr{text-align-center}
+</style>
+
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    Latest Job List
+</marquee>
+
+<hr>
+<div class="container">
+    <table class="table table-hover" id="example">
+        <thead class="thead-dark">
+            <tr>
+                <th>Sr No.</th>
+                <th>Company Name</th>
+                <th>Job Title</th>
+                <th>Location</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.recruiter.company }}</td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.location }}</td>
+                <td>{{ i.start_date}}</td>
+                <td>{{ i.end_date}}</td>
+                <td>
+                    <!-- Example Actions -->
+                {% if i.id in li  %}
+                <td> Applied </td>  
+                {% else %}     
+                    <a href="{% url 'user_login' %}" class="btn btn-success btn-sm"> Apply</a>
+{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+ {% endcomment %}
+
+
+{% comment %} 
+
+{% load static %}
+{% block body %}
+
+{% include 'user_navigation.html' %}
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    Latest Job List
+</marquee>
+
+<hr>
+<div class="container">
+    <table class="table table-hover" id="example">
+        <thead class="thead-dark">
+            <tr>
+                <th>Sr No.</th>
+                <th>Company Name</th>
+                <th>Job Title</th>
+                <th>Location</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.recruiter.company }}</td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.location }}</td>
+                <td>{{ i.start_date }}</td>
+                <td>{{ i.end_date }}</td>
+                <td>
+                    {% if i.id in li %}
+                        <span class="badge bg-secondary">Applied</span>
+                    {% else %}
+                        <a href="{% url 'job_detail' i.id  %}" class="btn btn-success btn-sm">Apply</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %} {% endcomment %}
+
+
+
+{% load static %}
+{% block body %}
+
+{% include 'user_navigation.html' %}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="section-header">
+                <h2 class="mb-3">LATEST JOB OPPORTUNITES</h2>
+                <p class="text-muted">Browse through our current openings and find your next career move</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Options -->
+    <div class="card search-card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search jobs by title, skills, or company...">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select">
+                        <option selected>All Locations</option>
+                        <option>Remote</option>
+                        <option>On-site</option>
+                        <option>Hybrid</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Listings -->
+    <div class="row">
+        {% for i in data %}
+        <div class="col-md-6 mb-4">
+            <div class="job-card card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="card-title">{{ i.title }}</h5>
+                            <h6 class="card-subtitle mb-2 text-primary">{{ i.recruiter.company }}</h6>
+                        </div>
+                        <div class="company-logo">
+                            <img src="{% static 'job.image.url' %} " alt="Company Logo" class="img-fluid">
+                        </div>
+                    </div>
+                    
+                    <div class="job-details mt-3">
+                        <div class="mb-2">
+                            <span class="text-muted"><i class="fas fa-map-marker-alt"></i> {{ i.location }}</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-muted"><i class="far fa-calendar-alt"></i> Posted: {{ i.creationdate }}</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-muted"><i class="far fa-calendar-times"></i> Apply before: {{ i.end_date }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            {% if i.id in li %}
+                                <span class="badge bg-success">Applied</span>
+                            {% else %}
+                                <a href="{% url 'job_detail' i.id %}" class="btn btn-primary btn-sm">Apply Now</a>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'job_detail' i.id %}" class="text-decoration-none">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/user_latestjob.css'%}">
+
+
+
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+{% endblock %}

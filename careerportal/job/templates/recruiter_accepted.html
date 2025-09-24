@@ -1,0 +1,345 @@
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+
+{% include 'admin_navigation.html' %}
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    View Recruiter -Accepted
+</marquee>
+
+<hr>
+<div class="container">
+<table class="table table-hover" id="example">
+    <thead class="thead-dark">
+        <tr>
+            <th>Sr No.</th>
+            <th>Full Name</th>
+            <th>Email ID</th>
+            <th>Contact</th>
+            <th>Gender</th>
+            <th>Image</th>
+            <th>company</th>
+            <th>status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.user.first_name }} {{ i.user.last_name }}</td>
+            <td>{{ i.user.username }}</td>
+            <td>{{ i.mobile }}</td>
+            <td>{{ i.gender }}</td>
+            <td>{{ i.company }}</td>
+            <td>
+                {% if i.image %}
+                    <img src="{{ i.image.url }}" alt="User Image" width="70" height="70" style="border-radius:50%;">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ i.status }}</td>
+            <td>
+                <!-- Example Actions -->
+                <a href="{% url 'change_status' i.id %}" class="btn btn-success btn-sm">Change Status</a>
+                <a href="#" class="btn btn-warning btn-sm  ">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+{% load static %}
+
+{% block body %}
+{% include 'admin_navigation.html' %}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="dashboard-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h3 fw-bold text-dark mb-1">Accepted Recruiters</h1>
+                <p class="text-muted mb-0">Manage recruiters with accepted status</p>
+            </div>
+            <div class="d-flex">
+                <div class="input-group input-group-sm me-2" style="max-width: 250px;">
+                    <span class="input-group-text bg-light border-end-0">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                    <input type="text" id="recruiterSearch" class="form-control border-start-0" placeholder="Search accepted recruiters...">
+                </div>
+                <button class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-filter me-1"></i> Filter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-4 col-md-6">
+            <div class="stats-card card-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="stats-title">Total Accepted</h6>
+                            <h3 class="stats-count">{{ data|length }}</h3>
+                        </div>
+                        <div class="stats-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                    </div>
+                    <div class="stats-progress">
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6">
+            <div class="stats-card card-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="stats-title">Active Recruiters</h6>
+                            <h3 class="stats-count">{{ data|length }}</h3>
+                        </div>
+                        <div class="stats-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stats-progress">
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6">
+            <div class="stats-card card-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="stats-title">New This Month</h6>
+                            <h3 class="stats-count">5</h3>
+                        </div>
+                        <div class="stats-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                    </div>
+                    <div class="stats-progress">
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accepted Recruiters Table Section -->
+    <div class="card shadow-sm border-0 overflow-hidden">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-semibold">Accepted Recruiter Directory</h5>
+            <div class="d-flex align-items-center">
+                <span class="text-muted small me-3">{{ data|length }} accepted recruiters</span>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="recruiterTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 ps-4" style="width: 50px;">#</th>
+                            <th class="border-0" style="min-width: 180px;">Recruiter</th>
+                            <th class="border-0" style="min-width: 150px;">Contact Info</th>
+                            <th class="border-0 text-center" style="width: 100px;">Gender</th>
+                            <th class="border-0" style="min-width: 150px;">Company</th>
+                            <th class="border-0 text-center" style="width: 120px;">Status</th>
+                            <th class="border-0 text-center" style="width: 100px;">Image</th>
+                            <th class="border-0 text-end pe-4" style="width: 200px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr class="recruiter-row">
+                            <td class="ps-4">{{ forloop.counter }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        {% if i.image %}
+                                            <img src="{{ i.image.url }}" class="user-avatar rounded-circle" alt="Recruiter Image">
+                                        {% else %}
+                                            <div class="user-avatar-placeholder rounded-circle">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-0 fw-semibold">{{ i.user.first_name }} {{ i.user.last_name }}</h6>
+                                        <small class="text-muted">ID: {{ i.user.id }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-info">
+                                    <div class="d-flex align-items-center mb-1">
+                                        <i class="fas fa-envelope text-muted me-2"></i>
+                                        <span>{{ i.user.username }}</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-phone text-muted me-2"></i>
+                                        <span>{{ i.mobile }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge gender-badge {% if i.gender == 'Male' %}male{% elif i.gender == 'Female' %}female{% else %}other{% endif %}">
+                                    {% if i.gender == "Male" %}
+                                        <i class="fas fa-male me-1"></i> Male
+                                    {% elif i.gender == "Female" %}
+                                        <i class="fas fa-female me-1"></i> Female
+                                    {% else %}
+                                        <i class="fas fa-user me-1"></i> {{ i.gender|default:"Other" }}
+                                    {% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="company-badge">
+                                    <i class="fas fa-building me-2 text-muted"></i>
+                                    {{ i.company }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge status-badge active">
+                                    <i class="fas fa-check-circle me-1"></i> Accepted
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                {% if i.image %}
+                                    <img src="{{ i.image.url }}" class="recruiter-thumbnail rounded-circle" alt="Recruiter Image" data-bs-toggle="modal" data-bs-target="#imageModal{{ i.id }}">
+                                {% else %}
+                                    <div class="no-image-placeholder rounded-circle">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="action-buttons">
+                                    <a href="{% url 'change_status' i.id %}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="Change Status">
+                                        <i class="fas fa-cog me-1"></i> Status
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary" data-bs-toggle="tooltip" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- Image Modal -->
+                        <div class="modal fade" id="imageModal{{ i.id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">{{ i.user.first_name }} {{ i.user.last_name }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        {% if i.image %}
+                                            <img src="{{ i.image.url }}" class="img-fluid rounded" alt="Recruiter Image">
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="text-muted small">
+                    Showing {{ data|length }} of {{ data|length }} accepted recruiters
+                </div>
+                <nav aria-label="Recruiter pagination">
+                    <ul class="pagination mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="{% static 'css/recruiter_accepted.css'%}">
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+        
+        // Search functionality
+        const recruiterSearch = document.getElementById('recruiterSearch');
+        const recruiterTable = document.getElementById('recruiterTable');
+        
+        if (recruiterSearch && recruiterTable) {
+            recruiterSearch.addEventListener('keyup', function() {
+                const searchText = this.value.toLowerCase();
+                const rows = recruiterTable.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+                
+                for (let i = 0; i < rows.length; i++) {
+                    const name = rows[i].getElementsByTagName('h6')[0].textContent.toLowerCase();
+                    const email = rows[i].getElementsByTagName('span')[1].textContent.toLowerCase();
+                    const company = rows[i].getElementsByClassName('company-badge')[0].textContent.toLowerCase();
+                    
+                    if (name.includes(searchText) || email.includes(searchText) || company.includes(searchText)) {
+                        rows[i].style.display = '';
+                    } else {
+                        rows[i].style.display = 'none';
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% endblock %}

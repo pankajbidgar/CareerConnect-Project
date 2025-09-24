@@ -1,0 +1,225 @@
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+
+{% include 'recruiter_navigation.html' %}
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:red;font-weight:bold;margin-top:1%">
+    Add Job
+</marquee>
+<hr>
+
+<form class="container mt-5" onsubmit="return checkpass();" name="signup" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-row">
+        <div class="form-group col-md-12">
+            <label>Job Title</label>
+            <input type="text" class="form-control" name="jobtitle" placeholder="Enter Job Title" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label>Start Date</label>
+            <input type="date" class="form-control" name="startdate" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label>End Date</label>
+            <input type="date" class="form-control" name="enddate" required>
+        </div>   
+        
+        <div class="form-group col-md-6">
+            <label>Salary</label>
+            <input type="text" class="form-control" name="salary" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label>Company Logo</label>
+            <input type="file" class="form-control" name="logo" required>
+        </div>          
+
+        <div class="form-group col-md-6">
+            <label>Experience (in years)</label>
+            <input type="text" class="form-control" name="experience" required>
+        </div>
+        <div class="form-group col-md-6">
+            <label>Location</label>
+            <input type="text" class="form-control" name="location" required>
+        </div>
+        <div class="form-group col-md-12">
+            <label>Skills</label>
+            <input type="text" class="form-control" name="skills" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-12">
+            <label>Description</label>
+            <textarea class="form-control" name="description" required></textarea>
+        </div>
+    </div>
+
+
+
+    <input type="submit" value="Add Job" class="btn btn-primary" style="width:120px">
+</form>
+
+{% if error == 'no' %}
+<script>
+    alert("Job detail Has Been  Added Successfully!");
+    window.location = "{% url 'job_list' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("Something went wrong, please try again.");
+</script>
+{% endif %}
+
+{% if error == 'exists' %}
+<script>
+    alert("This job already exists.");
+    window.location = "{% url 'recruiter_login' %}";
+</script>
+{% endif %}
+
+{% endblock %} 
+
+ {% endcomment %}
+
+
+
+
+
+
+
+
+{% load static %}
+
+{% block body %}
+
+{% include 'recruiter_navigation.html' %}
+
+<div class="container my-5">
+    <!-- Job Form Card -->
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white fw-bold fs-5">
+            Job Details Form
+        </div>
+        <div class="card-body">
+            <form class="row g-4" onsubmit="return checkpass();" name="signup" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Job Title -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Job Title</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-briefcase text-muted"></i></span>
+                        <input type="text" class="form-control" name="jobtitle" placeholder="Enter Job Title" required>
+                    </div>
+                </div>
+
+                <!-- Start & End Dates -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Start Date</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-calendar-alt text-muted"></i></span>
+                        <input type="date" class="form-control" name="startdate" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">End Date</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-calendar-check text-muted"></i></span>
+                        <input type="date" class="form-control" name="enddate" required>
+                    </div>
+                </div>
+
+                <!-- Salary & Company Logo -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Salary(LPA)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-dollar-sign text-muted"></i></span>
+                        <input type="text" class="form-control" name="salary" placeholder="e.g.5.5 LPA " required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Company Logo</label>
+                    <input type="file" class="form-control" name="logo" accept="image/*" required>
+                </div>
+
+                <!-- Experience (Dropdown) & Location -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Experience (Years)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-clock text-muted"></i></span>
+                        <select class="form-select" name="experience" required>
+                            <option value="" disabled selected>Select experience</option>
+                            <option value="0">0 Years</option>
+                            <option value="1">1 Year</option>
+                            <option value="2">2 Years</option>
+                            <option value="3">3 Years</option>
+                            <option value="4">4 Years</option>
+                            <option value="5">5 Years</option>
+                            <option value="6">6 Years</option>
+                            <option value="7">7 Years</option>
+                            <option value="8">8 Years</option>
+                            <option value="9">9 Years</option>
+                            <option value="10">10+ Years</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Location</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-map-marker-alt text-muted"></i></span>
+                        <input type="text" class="form-control" name="location" placeholder="e.g., New York" required>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Skills</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-tools text-muted"></i></span>
+                        <input type="text" class="form-control" name="skills" placeholder="e.g., Python, Django" required>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea class="form-control" name="description" rows="4" placeholder="Job description..." required></textarea>
+                </div>
+                
+
+                <!-- Submit Button -->
+                <div class="col-12 text-end ">
+                    <button type="submit" class="btn btn-primary px-5 py-2 fw-bold shadow-sm">Add Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Alerts -->
+{% if error == 'no' %}
+<script>
+    alert("✅ Job Detail Has Been Added Successfully!");
+    window.location = "{% url 'job_list' %}";
+</script>
+{% elif error == 'yes' %}
+<script>
+    alert("Something went wrong, please try again.");
+</script>
+{% elif error == 'exists' %}
+<script>
+    alert("This job already exists.");
+    window.location = "{% url 'recruiter_login' %}";
+</script>
+{% endif %}
+
+{% endblock %}

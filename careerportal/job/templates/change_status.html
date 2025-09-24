@@ -1,0 +1,103 @@
+{% comment %} 
+
+{% load static %}
+
+{% block body %}
+
+{% include 'admin_navigation.html' %}
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    View Recruiter -Pending
+</marquee>
+
+<hr>
+<form class="container mt-5" method="post">
+    {% csrf_token %}
+    <lable><b>Rcruiter Name</b></label>
+    <input type="text" class="form-control" name="username" value="{{ recruiter.user.first_name}} {{ recruiter.user.last_name}}">
+    <lable><b>Status</b></label>
+    <select  class="form-control" name="status">
+        <option value="Accept">Accept</option>
+        <option value="Reject">Reject</option>
+
+    <input type="submit" class ="btn btn-primary" style="margin-top:2%">
+
+
+
+
+
+</form>
+
+{% if error == 'no' %}
+<script>
+    alert("Status Changed successful");
+    window.location = "{% url 'recruiter_all' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("Something Went Wrong, try again..");
+</script>
+{% endif %}
+
+{% endblock %} {% endcomment %}
+
+
+{% load static %}
+
+{% block body %}
+
+{% include 'admin_navigation.html' %}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h2 class="font-weight-bold text-primary">👤 Recruiter Status - Pending</h2>
+        <hr class="w-50 mx-auto">
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="font-weight-bold">Recruiter Name</label>
+                <input type="text" class="form-control bg-light" name="username" 
+                       value="{{ recruiter.user.first_name }} {{ recruiter.user.last_name }}" readonly>
+            </div>
+
+            <div class="form-group mt-3">
+                <label class="font-weight-bold">Status</label>
+                <select class="form-control" name="status" required>
+                    <option value="">-- Select --</option>
+                    <option value="Accept">Accept</option>
+                    <option value="Reject"> Reject</option>
+                </select>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-4">
+                    ✔ Update Status
+                </button>
+                <a href="{% url 'recruiter_all' %}" class="btn btn-secondary px-4 ml-2">
+                    🔙 Back
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if error == 'no' %}
+<script>
+    alert("✅ Status changed successfully!");
+    window.location = "{% url 'recruiter_all' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("⚠️ Something went wrong, please try again.");
+</script>
+{% endif %}
+
+{% endblock %}

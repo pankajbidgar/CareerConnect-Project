@@ -1,0 +1,128 @@
+
+
+
+
+
+
+{% comment %} 
+{% load static %}
+{% block body %}
+
+{% include 'user_navigation.html' %}
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    Apply For Job
+</marquee>
+
+<hr>
+<div class="container my-4">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}   <!-- 🔹 This fixes the CSRF error -->
+
+        <div class="form-row">
+            <label class="font-weight-bold"> Upload Resume </label>
+            <input type="file" class="form-control" name="resume" required>
+        </div>
+
+        <input type="submit" value="Submit" class="btn btn-success mt-3">
+    </form>
+</div>
+
+{% if error == 'close' %}
+<script>
+    alert("Applications Are Closed. Last Date Is Over.");
+    window.location = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == 'notopen' %}
+<script>
+    alert("Applications Are Not Open Yet.");
+    window.location = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == 'done' %}
+<script>
+    alert("✅ Job Application Submitted Successfully!");
+    window.location = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("Something went wrong, please try again.");
+</script>
+{% endif %}
+
+{% endblock %}
+ {% endcomment %}
+
+
+
+ {% load static %}
+{% block body %}
+
+{% include 'user_navigation.html' %}
+
+<!-- Page Banner -->
+<div class="text-center py-3 bg-primary text-white shadow rounded mb-4">
+    <h3 class="mb-0 fw-bold">Apply For Job</h3>
+</div>
+
+<!-- Application Form -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4">
+                    <h5 class="card-title text-center mb-3">Upload Your Resume</h5>
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Resume (PDF/DOC)</label>
+                            <input type="file" class="form-control" name="resume" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-upload"></i> Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alerts -->
+{% if error == 'close' %}
+<script>
+    alert("Applications Are Closed. Last Date Is Over.");
+    window.location = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == 'notopen' %}
+<script>
+    alert("Applications Are Not Open Yet.");
+    window.location = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == 'done' %}
+<script>
+    alert("✅ Job Application Submitted Successfully!");
+    window.location = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("Something went wrong, please try again.");
+</script>
+{% endif %}
+
+{% endblock %}

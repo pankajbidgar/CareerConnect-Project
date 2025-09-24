@@ -1,0 +1,278 @@
+
+    :root {
+        --primary: #4361ee;
+        --secondary: #6c757d;
+        --success: #198754;
+        --info: #0dcaf0;
+        --warning: #ffc107;
+        --danger: #dc3545;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --pink: #e83e8c;
+        --purple: #6f42c1;
+    }
+    
+    body {
+        background-color: #f5f7fb;
+        color: #344767;
+    }
+    
+    .dashboard-header {
+        padding: 1rem 0;
+    }
+    
+    .stats-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        height: 100%;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+    }
+    
+    .card-primary {
+        background: linear-gradient(45deg, var(--primary), #5a72e7);
+        color: white;
+    }
+    
+    .card-success {
+        background: linear-gradient(45deg, var(--success), #1da750);
+        color: white;
+    }
+    
+    .card-info {
+        background: linear-gradient(45deg, var(--info), #20c3e8);
+        color: white;
+    }
+    
+    .card-pink {
+        background: linear-gradient(45deg, var(--pink), #ed4b9e);
+        color: white;
+    }
+    
+    .stats-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        opacity: 0.9;
+    }
+    
+    .stats-count {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stats-icon {
+        font-size: 1.75rem;
+        opacity: 0.8;
+    }
+    
+    .stats-progress {
+        margin-top: 1rem;
+    }
+    
+    .stats-card .progress {
+        background-color: rgba(255,255,255,0.3);
+        border-radius: 10px;
+    }
+    
+    .stats-card .progress-bar {
+        background-color: white;
+        border-radius: 10px;
+    }
+    
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+        object-fit: cover;
+    }
+    
+    .user-avatar-placeholder {
+        width: 45px;
+        height: 45px;
+        background-color: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+    }
+    
+    .recruiter-thumbnail {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .recruiter-thumbnail:hover {
+        transform: scale(1.1);
+    }
+    
+    .no-image-placeholder {
+        width: 40px;
+        height: 40px;
+        background-color: #e9ecef;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        border-radius: 50%;
+    }
+    
+    .gender-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+    
+    .gender-badge.male {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+    }
+    
+    .gender-badge.female {
+        background-color: rgba(232, 62, 140, 0.1);
+        color: var(--pink);
+    }
+    
+    .gender-badge.other {
+        background-color: rgba(108, 117, 125, 0.1);
+        color: var(--secondary);
+    }
+    
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+    
+    .status-badge.active {
+        background-color: rgba(25, 135, 84, 0.1);
+        color: var(--success);
+    }
+    
+    .status-badge.pending {
+        background-color: rgba(255, 193, 7, 0.1);
+        color: var(--warning);
+    }
+    
+    .status-badge.rejected {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: var(--danger);
+    }
+    
+    .company-badge {
+        padding: 6px 12px;
+        background-color: rgba(111, 66, 193, 0.1);
+        color: var(--purple);
+        border-radius: 6px;
+        font-size: 0.875rem;
+    }
+    
+    .btn-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        color: #6c757d;
+    }
+    
+    .btn-icon:hover {
+        background-color: #e9ecef;
+    }
+    
+    .delete-btn {
+        color: #dc3545;
+    }
+    
+    .delete-btn:hover {
+        background-color: rgba(220, 53, 69, 0.1) !important;
+    }
+    
+    .recruiter-row {
+        transition: background-color 0.2s;
+    }
+    
+    .recruiter-row:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .table th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        padding: 12px 16px;
+    }
+    
+    .table td {
+        padding: 16px;
+        vertical-align: middle;
+    }
+    
+    .contact-info {
+        font-size: 0.875rem;
+    }
+    
+    .action-buttons {
+        white-space: nowrap;
+    }
+    
+    .page-link {
+        border-radius: 8px;
+        margin: 0 3px;
+        border: none;
+        color: #6c757d;
+    }
+    
+    .page-item.active .page-link {
+        background-color: var(--primary);
+    }
+    
+    @media (max-width: 768px) {
+        .dashboard-header .d-flex {
+            flex-direction: column;
+            align-items: flex-start !important;
+        }
+        
+        .dashboard-header .d-flex > div:last-child {
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        .stats-card .card-body {
+            padding: 1rem;
+        }
+        
+        .stats-count {
+            font-size: 1.5rem;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .btn-icon {
+            margin: 2px 0;
+        }
+    }

@@ -1,0 +1,279 @@
+{% comment %} 
+{% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+<style>
+tr{text-align-center}
+</style>
+
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    Latest Job List
+</marquee>
+
+<hr>
+<div class="container">
+    <table class="table table-hover" id="example">
+        <thead class="thead-dark">
+            <tr>
+                <th>Sr No.</th>
+                <th>Company Name</th>
+                <th>Job Title</th>
+                <th>Location</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.recruiter.company }}</td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.location }}</td>
+                <td>{{ i.start_date}}</td>
+                <td>{{ i.end_date}}</td>
+                <td>
+                    <!-- Example Actions -->
+                    
+                    <a href="{% url 'user_login' %}" class="btn btn-warning btn-sm">Login To Apply </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+{% comment %} {% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+
+<!-- Custom Styles -->
+<style>
+    marquee {
+        font-family: monospace;
+        font-size: 25px;
+        color: white;
+        background: linear-gradient(90deg, #007bff, #00b4ff);
+        font-weight: bold;
+        margin-top: 1%;
+        padding: 8px 0;
+        border-radius: 6px;
+    }
+
+    .job-table {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .job-table thead {
+        background: #0d6efd;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .job-table tbody tr {
+        transition: 0.3s;
+    }
+
+    .job-table tbody tr:hover {
+        background-color: #f1f5ff;
+        transform: scale(1.01);
+    }
+
+    .btn-apply {
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+</style>
+
+<marquee>
+    🚀 Latest Job List – Find your dream job here!
+</marquee>
+
+<hr>
+
+<div class="container mt-4">
+    <div class="table-responsive job-table">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td><i class="fa-solid fa-building text-primary me-1"></i> {{ i.recruiter.company }}</td>
+                    <td><strong>{{ i.title }}</strong></td>
+                    <td><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ i.location }}</td>
+                    <td>{{ i.start_date }}</td>
+                    <td>{{ i.end_date }}</td>
+                    <td>
+                        <a href="{% url 'user_login' %}" class="btn btn-warning btn-sm btn-apply">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Login To Apply
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No jobs available at the moment.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% load static %}
+
+{% block body %}
+
+{% include 'navigation.html' %}
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="{% static 'css/latest_job.css'%}">
+
+<div class="page-header">
+    <h1>Discover Your Next Career Opportunity</h1>
+</div>
+
+<div class="job-container">
+    <div class="search-section">
+        <div class="search-container">
+            <div class="search-input">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for jobs, companies, or locations">
+            </div>
+            <button class="filter-btn">
+                <i class="fas fa-filter"></i> Filters
+            </button>
+        </div>
+    </div>
+    
+    <div class="job-grid">
+        {% for i in data %}
+        <div class="job-card">
+            <div class="card-header">
+                <div class="company-logo">
+                    {{ i.recruiter.company|make_list|first }}
+                </div>
+                <div class="company-info">
+                    <h3 class="company-name">{{ i.recruiter.company }}</h3>
+                    <p class="job-title">{{ i.title }}</p>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="job-details">
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ i.location }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Full-time</span>
+                    </div>
+                    
+                    {% comment %} <div class="detail-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Competitive Salary</span>
+                    </div> {% endcomment %}
+                </div>
+                
+                <div class="date-range">
+                    <div class="date-item">
+                        <div class="date-label">Start Date</div>
+                        <div class="date-value">{{ i.start_date }}</div>
+                    </div>
+                    
+                    <div class="date-item">
+                        <div class="date-label">End Date</div>
+                        <div class="date-value">{{ i.end_date }}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <a href="{% url 'user_login' %}" class="apply-btn">
+                    <i class="fas fa-paper-plane"></i>  Login To Apply 
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-briefcase"></i>
+            <h3>No Job Listings Available</h3>
+            <p>Check back later for new opportunities</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    // Simple search functionality for demonstration
+    const searchInput = document.querySelector('.search-input input');
+    
+    searchInput.addEventListener('keyup', function() {
+        const searchTerm = this.value.toLowerCase();
+        const jobCards = document.querySelectorAll('.job-card');
+        
+        jobCards.forEach(card => {
+            const company = card.querySelector('.company-name').textContent.toLowerCase();
+            const title = card.querySelector('.job-title').textContent.toLowerCase();
+            const location = card.querySelector('.detail-item span').textContent.toLowerCase();
+            
+            if (company.includes(searchTerm) || title.includes(searchTerm) || location.includes(searchTerm)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+{% endblock %}

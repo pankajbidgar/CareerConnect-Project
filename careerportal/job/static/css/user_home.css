@@ -1,0 +1,27 @@
+
+    .btn-gradient {
+        background: linear-gradient(45deg, #28a745, #85e085);
+        color: white;
+        border: none;
+        transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    }
+    .btn-gradient:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+    .profile-pic {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border: 5px solid #85e085;
+        transition: transform 0.3s;
+    }
+    .profile-pic:hover {
+        transform: scale(1.05);
+    }
+    input:focus {
+        box-shadow: 0 0 10px rgba(40, 167, 69, 0.4);
+        border-color: #28a745;
+    }
+

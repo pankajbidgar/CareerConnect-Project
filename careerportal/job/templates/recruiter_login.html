@@ -1,0 +1,117 @@
+{% comment %} 
+
+
+
+
+{% load static %}
+{% block body %}
+{% include 'navigation.html' %}
+
+<marquee style="font-family:'monotype';font-size:25px;color:white;background-color:blue;font-weight:bold;margin-top:1%">
+    Recruiter Login
+</marquee>
+<hr>
+
+<form class="container mt-5" method="post">
+    {% csrf_token %}
+    <label><b>Email ID</b></label>
+    <input type="text" class="form-control" name="username" placeholder="Enter Email ID" required>
+    
+    <label><b>Password</b></label>
+    <input type="password" class="form-control" name="pwd" placeholder="Enter Password" required>
+
+    <input type="submit" value="Login" class="btn btn-primary" style="margin-top:2%">
+
+    <a href="{% url 'recruiter_signup' %}" class="btn btn-success" style="margin-top:2%">Create an Account</a>
+</form>
+
+{% if error == 'no' %}
+<script>
+    alert("Login Successful..");
+    window.location = "{% url 'recruiter_home' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("Invalid login credentials, try again.");
+</script>
+{% endif %}
+
+{% if error == 'not' %}
+<script>
+    alert("Your Account Is Not Approved Yet . !  Please Wait For Admin Approval..");
+</script>
+{% endif %}
+{% endblock %} {% endcomment %}
+
+
+
+
+{% load static %}
+{% block body %}
+{% include 'navigation.html' %}
+
+<div class="container py-5">
+    <!-- Page Title -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">👔 Recruiter Login</h2>
+        <p class="text-muted">Access your recruiter account to manage jobs and candidates</p>
+        <hr class="w-50 mx-auto">
+    </div>
+
+    <!-- Login Form -->
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email ID</label>
+                            <input type="email" class="form-control rounded-pill" name="username" placeholder="Enter Email ID" required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Password</label>
+                            <input type="password" class="form-control rounded-pill" name="pwd" placeholder="Enter Password" required>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button type="submit" class="btn btn-gradient px-4 py-2 rounded-pill">🔑 Login</button>
+                            <a href="{% url 'recruiter_signup' %}" class="btn btn-outline-primary rounded-pill px-4">➕ Create Account</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alerts -->
+{% if error == 'no' %}
+<script>
+    alert("✅ Login Successful!");
+    window.location = "{% url 'recruiter_home' %}";
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+<script>
+    alert("❌ Invalid login credentials, please try again.");
+</script>
+{% endif %}
+
+{% if error == 'not' %}
+<script>
+    alert("⏳ Your account is not approved yet. Please wait for admin approval.");
+</script>
+{% endif %}
+
+
+<link rel="stylesheet" href="{% static 'css/recruiter_login.css'%}">
+{% endblock %}

@@ -1,0 +1,45 @@
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(90deg, #76048a, #3b82f6);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h2 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h5 {
+            font-weight: 600;
+        }
+
+        .count {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }

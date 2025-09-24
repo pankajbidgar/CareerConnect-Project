@@ -1,0 +1,86 @@
+
+    .mydiv {
+        background: #fff;
+        padding: 30px 20px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .mydiv i {
+        font-size: 30px;
+        margin-bottom: 12px;
+        color: #3b82f6;
+    }
+
+    .mydiv h4 {
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+
+    .mydiv p {
+        margin: 0;
+        font-size: 15px;
+        color: #555;
+    }
+
+    .mydiv:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        transform: translateY(-10px);
+    }
+
+    /* 🔥 Modern Marquee */
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+        background: linear-gradient(90deg, #ff0000, #ff4d4d);
+        color: white;
+        padding: 10px 0;
+        border-radius: 6px;
+        margin-top: 1%;
+        font-size: 22px;
+        font-weight: bold;
+        position: relative;
+    }
+
+    .marquee-text {
+        display: inline-block;
+        white-space: nowrap;
+        padding-left: 100%;
+        animation: marquee 12s linear infinite;
+    }
+
+    @keyframes marquee {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+
+    /* Contact Form */
+    .contact-form {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-top: 40px;
+    }
+
+    .contact-form input, 
+    .contact-form textarea {
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    /* Social icons */
+    .social-icons i {
+        font-size: 28px;
+        margin: 0 10px;
+        color: #3b82f6;
+        transition: 0.3s;
+    }
+
+    .social-icons i:hover {
+        color: #1e40af;
+        transform: scale(1.2);
+    }
